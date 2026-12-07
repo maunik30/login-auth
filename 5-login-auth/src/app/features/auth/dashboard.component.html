@@ -1,0 +1,23 @@
+<h2>Dashboard (protected page)</h2>
+<p class="muted">You can see this page only when logged in. The route guard blocks everyone else.</p>
+
+@if (error()) {
+  <div class="banner error">{{ error() }}</div>
+}
+
+@if (me(); as u) {
+  <div class="card row">
+    @if (u.image) {
+      <img class="avatar" [src]="u.image" [alt]="u.firstName" />
+    }
+    <div>
+      <h3>{{ u.firstName }} {{ u.lastName }}</h3>
+      <div class="muted">{{ u.email }}</div>
+      <div class="muted">Username: {{ u.username }}</div>
+    </div>
+    <span class="spacer"></span>
+    <button class="btn secondary" (click)="auth.logout()">Logout</button>
+  </div>
+} @else if (!error()) {
+  <p class="muted">Loading profile...</p>
+}

@@ -1,0 +1,42 @@
+<form class="card" style="max-width: 380px; margin: 0 auto" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h2>Login</h2>
+  <p class="muted">Demo account is already filled in.</p>
+
+  @if (error()) {
+    <div class="banner error">{{ error() }}</div>
+  }
+
+  <div class="field">
+    <label for="username">Username</label>
+    <input id="username" formControlName="username" autocomplete="username" />
+    @if (form.controls.username.touched && form.controls.username.hasError('required')) {
+      <small class="error">Username is required</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="password">Password</label>
+    <div class="row">
+      <input
+        id="password"
+        style="flex: 1"
+        formControlName="password"
+        autocomplete="current-password"
+        [type]="hide() ? 'password' : 'text'"
+      />
+      <button class="btn small secondary" type="button" (click)="hide.set(!hide())">
+        {{ hide() ? 'Show' : 'Hide' }}
+      </button>
+    </div>
+    @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+      <small class="error">Password is required</small>
+    }
+    @if (form.controls.password.touched && form.controls.password.hasError('minlength')) {
+      <small class="error">Minimum 4 characters</small>
+    }
+  </div>
+
+  <button class="btn" type="submit" [disabled]="loading()">
+    {{ loading() ? 'Signing in...' : 'Login' }}
+  </button>
+</form>
